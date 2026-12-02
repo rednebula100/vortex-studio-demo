@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141414">
+<title>VIDEO STUDIO · VORTEX</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23eca262'/%3E%3Cpath d='M6 4l6 4-6 4z' fill='%23141414'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/video-Bf4qz_jt.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/transitions-BkjjuH4X.js">
+  <link rel="modulepreload" crossorigin href="./assets/text-presets-BOW-TyvN.js">
+  <link rel="stylesheet" crossorigin href="./assets/video-BRdNtGnK.css">
+</head>
+<body class="vs">
+<section id="hub" class="vs-hub">
+ <header class="vs-hub-head"><a class="brand" href="./index.html">‹ VORTEX <i>//</i> VIDEO STUDIO</a><span>영상 편집 프로젝트</span>
+  <div class="grow"></div><input id="hubSearch" placeholder="프로젝트 검색" aria-label="프로젝트 검색"><select id="hubSort" aria-label="정렬"><option value="time">최근 수정순</option><option value="name">이름순</option></select>
+  <button id="hubImport">JSON 프로젝트 열기</button><button id="hubNew" class="primary">＋ 새 영상</button></header>
+ <div class="vs-hub-grid" id="hubGrid"></div>
+ <input type="file" id="hubJson" accept=".json" hidden>
+</section>
+
+<div id="app" class="vs-app" hidden>
+ <header class="vs-head">
+  <button id="backHub" class="brand-btn" title="프로젝트 목록 (저장 후)">‹ 프로젝트</button><span class="brand">VIDEO <i>//</i> STUDIO</span>
+  <input id="title" class="title" maxlength="100" aria-label="프로젝트 이름">
+  <span id="saveState" class="state">—</span>
+  <div class="grow"></div>
+  <button id="undo" title="되돌리기 (Ctrl+Z)">↶</button><button id="redo" title="다시 실행 (Ctrl+Y)">↷</button>
+  <button id="saveBtn" title="Ctrl+S">💾 저장</button><button id="jsonBtn" title="프로젝트 파일로 백업">⬇ JSON</button>
+  <a class="btnlink" href="./index.html" target="_blank" rel="noopener">리릭 편집기</a>
+  <button id="exportOpen" class="primary">내보내기 ↗</button>
+ </header>
+ <main class="vs-main">
+  <aside class="vs-lib">
+   <nav class="tabs"><button data-tab="media" class="on">미디어</button><button data-tab="fx">이펙트</button><button data-tab="tr">전환</button><button data-tab="text">텍스트</button></nav>
+   <section data-pane="media" class="pane">
+    <div class="row"><button id="importBtn" class="primary">＋ 가져오기</button><button id="relinkBtn" hidden>미디어 다시 연결</button></div>
+    <p class="hint">영상 · 음원 · 이미지를 끌어다 놓아도 됩니다. 더블클릭 = 소스 모니터, 타임라인으로 드래그 = 배치.</p>
+    <div id="assets" class="assets"></div>
+   </section>
+   <section data-pane="fx" class="pane" hidden>
+    <p class="hint">클릭 = 선택한 클립에 추가 · 타임라인 빈 곳으로 드래그 = 조정 레이어(아래 전체에 적용).</p>
+    <div class="row"><button id="addAdjust">＋ 조정 레이어</button><button id="addSolid">＋ 단색</button></div>
+    <div id="fxList" class="list"></div>
+   </section>
+   <section data-pane="tr" class="pane" hidden>
+    <input id="trSearch" placeholder="전환 검색 (한국어/영어)">
+    <p class="hint">클릭 = 선택한 클립의 시작에 전환 적용 (앞 클립 → 이 클립).</p>
+    <div id="trList" class="list"></div>
+   </section>
+   <section data-pane="text" class="pane" hidden>
+    <button id="addText" class="primary">＋ 텍스트 추가</button>
+    <p class="hint">스타일을 누르면 그 스타일로 텍스트 클립을 재생헤드에 추가합니다.</p>
+    <div id="textPresets" class="list"></div>
+   </section>
+  </aside>
+  <section class="vs-center">
+   <div class="monitor-bar"><div class="seg"><button id="modeProgram" class="on">프로그램</button><button id="modeSource">소스</button></div><span id="srcName" class="srcname"></span><div class="grow"></div>
+    <label class="chk"><input type="checkbox" id="safeToggle"> 세이프 가이드</label><select id="previewQ" title="미리보기 화질"><option value="1">미리보기 최고</option><option value="0.75">미리보기 보통</option><option value="0.5" selected>미리보기 빠름</option></select></div>
+   <div class="stage" id="stage"><div class="frame" id="frame"><canvas id="screen"></canvas><canvas id="srcScreen" hidden></canvas><div class="safe" id="safe" hidden></div></div><div id="busy" class="busy" hidden>불러오는 중…</div></div>
+   <div class="transport">
+    <button id="toStart" title="처음 (Home)">⏮</button><button id="prevFrame" title="1프레임 (←)">◀︎|</button><button id="play" class="play" title="재생 (Space)">▶</button><button id="nextFrame" title="1프레임 (→)">|▶︎</button><button id="toEnd" title="끝 (End)">⏭</button>
+    <span id="time" class="tc">00:00:00:00</span><span id="beatInfo" class="beat"></span><div class="grow"></div>
+    <div id="srcControls" class="src" hidden><button id="markIn" title="I">[ 인</button><button id="markOut" title="O">아웃 ]</button><button id="markAnchor" title="A">◆ 앵커</button><button id="insertSrc" title=",">삽입</button><button id="overwriteSrc" title=".">덮어쓰기</button><input type="range" id="srcScrub" min="0" max="1000" value="0"></div>
+   </div>
+  </section>
+  <aside class="vs-insp"><header>인스펙터</header><div id="inspector" class="insp"></div></aside>
+  <section class="vs-tl">
+   <div class="tl-bar">
+    <button id="toolSplit" title="재생헤드에서 자르기 (C / Ctrl+K)">✂ 자르기</button><button id="snapBtn" class="on" title="S">🧲 스냅</button>
+    <button id="beatCut" title="선택한 클립을 구간 안의 킥마다 분할">⚡ 비트 자르기</button><select id="beatCutKind"><option value="kick">킥마다</option><option value="beat">박마다</option><option value="bar">마디마다</option><option value="snare">스네어마다</option></select>
+    <button id="addVTrack">＋ 비디오 트랙</button><button id="addATrack">＋ 오디오 트랙</button>
+    <div class="grow"></div><span id="analysisState" class="state"></span><button id="zoomOut">－</button><button id="zoomFit" title="전체 보기">⤢</button><button id="zoomIn">＋</button>
+   </div>
+   <div class="tl-body"><div class="tl-heads" id="tlHeads"></div><canvas id="tl"></canvas></div>
+  </section>
+ </main>
+ <footer class="vs-foot" id="foot">준비</footer>
+</div>
+
+<dialog id="newDlg" class="dlg"><form method="dialog">
+ <h2>새 영상</h2>
+ <label class="field">이름<input id="newTitle" value="새 영상" maxlength="100"></label>
+ <div class="aspects" id="aspectPick">
+  <button type="button" data-a="16:9" class="on"><i style="aspect-ratio:16/9"></i>16:9<small>유튜브 · 가로</small></button>
+  <button type="button" data-a="9:16"><i style="aspect-ratio:9/16"></i>9:16<small>쇼츠 · 릴스</small></button>
+  <button type="button" data-a="1:1"><i style="aspect-ratio:1/1"></i>1:1<small>정사각</small></button>
+  <button type="button" data-a="4:5"><i style="aspect-ratio:4/5"></i>4:5<small>피드</small></button>
+ </div>
+ <div class="row"><label class="field">해상도<select id="newRes"><option value="720">720p</option><option value="1080" selected>1080p</option><option value="1440">1440p</option><option value="2160">4K</option></select></label>
+  <label class="field">프레임<select id="newFps"><option value="60" selected>60 fps</option><option value="30">30 fps</option></select></label></div>
+ <div class="row end"><button value="cancel">취소</button><button id="newCreate" class="primary" value="ok">만들기</button></div>
+</form></dialog>
+
+<dialog id="exportDlg" class="dlg"><form method="dialog">
+ <h2>MP4 내보내기</h2>
+ <div class="row"><label class="field">화질<select id="exQuality"><option value="standard">표준</option><option value="high" selected>고화질</option><option value="max">최고</option></select></label>
+  <label class="field">구간<select id="exRange"><option value="all">전체</option><option value="sel">선택한 클립 구간</option></select></label></div>
+ <p id="exInfo" class="hint"></p>
+ <progress id="exProg" max="1" value="0" hidden></progress><p id="exStatus" class="hint"></p>
+ <div class="row end"><button id="exCancel" type="button" hidden>취소</button><button value="cancel" id="exClose">닫기</button><button id="exStart" type="button" class="primary">내보내기 시작</button></div>
+</form></dialog>
+<div id="menu" class="menu" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<input type="file" id="fileInput" multiple accept="video/*,audio/*,image/*" hidden>
+</body>
+</html>
