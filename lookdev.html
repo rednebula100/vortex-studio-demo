@@ -1,0 +1,53 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114"><link rel="icon" href="data:,"><title>LYRIC STUDIO · 룩 개발</title>  <script type="module" crossorigin src="./assets/lookdev-DLKYaVQV.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/_commonjsHelpers-CqkleIqs.js">
+  <link rel="modulepreload" crossorigin href="./assets/Geometry-C8QntJRT.js">
+  <link rel="modulepreload" crossorigin href="./assets/colorToUniform-mlrUK0Zm.js">
+  <link rel="modulepreload" crossorigin href="./assets/ImageSource-D5iLUI03.js">
+  <link rel="modulepreload" crossorigin href="./assets/init-Doc9VyiP.js">
+  <link rel="modulepreload" crossorigin href="./assets/AdvancedBloomFilter-D1WKCWPO.js">
+  <link rel="modulepreload" crossorigin href="./assets/palette-auto-aJm5Nwal.js">
+  <link rel="modulepreload" crossorigin href="./assets/getTextureBatchBindGroup-ClOAysis.js">
+  <link rel="modulepreload" crossorigin href="./assets/Graphics-B6Inwgth.js">
+  <link rel="modulepreload" crossorigin href="./assets/fonts-D1xcxwRR.js">
+  <link rel="modulepreload" crossorigin href="./assets/phrase-v51-55QeVNeP.js">
+  <link rel="stylesheet" crossorigin href="./assets/fonts-DWH9s3Nq.css">
+  <link rel="stylesheet" crossorigin href="./assets/400-BFPABru5.css">
+</head><body class="lookdev">
+<header class="bar">
+ <a class="brand" href="./index.html" title="VORTEX STUDIO 홈">‹ VORTEX <i>//</i> STUDIO</a><b class="tool">LYRIC STUDIO · 룩 개발</b>
+ <span class="grow"></span>
+ <label class="file">음원<input id="ldAudio" type="file" accept="audio/*"></label>
+ <label class="file">커버<input id="ldCover" type="file" accept="image/*"></label>
+ <label class="file">가사 (LRC/텍스트)<input id="ldLyrics" type="file" accept=".lrc,.txt,.srt"></label>
+ <button id="ldSample" title="내장 샘플곡으로 되돌리기">샘플곡</button>
+ <a class="btnlink" href="./lyric.html">편집기 열기 ↗</a>
+</header>
+<main class="ld-main">
+ <aside class="ld-side">
+  <h3>템플릿</h3><div id="ldTemplates" class="tpl-grid"></div>
+  <h3>무드</h3><div id="ldMoods" class="chips"></div>
+  <label class="slider">무드 다이얼 <span>Calm</span><input id="ldDial" type="range" min="0" max="1" step=".01" value=".4"><span>Hype</span></label>
+  <h3>비율</h3><div id="ldRatios" class="chips"></div>
+  <h3>비교</h3><label class="check"><input id="ldCompare" type="checkbox"> A/B 나란히 (같은 음악, 다른 템플릿)</label>
+  <div id="ldB" class="chips" hidden></div>
+  <h3>곡 정보</h3>
+  <label>아티스트<input id="ldArtist"></label><label>곡 제목<input id="ldTitle"></label><label>앨범<input id="ldAlbum"></label>
+  <h3>가사 붙여넣기</h3>
+  <textarea id="ldPaste" rows="6" placeholder="LRC([00:12.34] 가사) 또는 한 줄에 하나. 시간이 없으면 보컬에 맞춰 자동 배치합니다."></textarea>
+  <button id="ldApply" class="primary">가사 적용</button>
+  <p class="note" id="ldInfo"></p>
+ </aside>
+ <section class="ld-stagewrap">
+  <div id="ldStages" class="ld-stages"><div class="ld-cell"><canvas id="ldA"></canvas><span class="tag" id="ldTagA"></span></div><div class="ld-cell" id="ldCellB" hidden><canvas id="ldBc"></canvas><span class="tag" id="ldTagB"></span></div></div>
+  <div class="transport">
+   <button id="ldPlay" class="primary">▶ 재생</button><output id="ldTime">0:00.00</output>
+   <div id="ldScrub" class="scrub"><div id="ldSections"></div><div id="ldHead" class="head"></div></div>
+   <div id="ldJumps" class="chips"></div>
+   <button id="ldStrip" title="곡의 주요 지점 6장 캡처">프레임 스트립</button>
+  </div>
+  <div id="ldStripOut" class="strip"></div>
+ </section>
+</main>
+<div id="ldLoading" class="loading">분석 중…</div>
+</body></html>

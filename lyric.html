@@ -1,0 +1,106 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114"><link rel="icon" href="data:,"><title>LYRIC STUDIO · VORTEX STUDIO</title>  <script type="module" crossorigin src="./assets/lyric-TG0aZZUa.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/_commonjsHelpers-CqkleIqs.js">
+  <link rel="modulepreload" crossorigin href="./assets/Geometry-C8QntJRT.js">
+  <link rel="modulepreload" crossorigin href="./assets/colorToUniform-mlrUK0Zm.js">
+  <link rel="modulepreload" crossorigin href="./assets/ImageSource-D5iLUI03.js">
+  <link rel="modulepreload" crossorigin href="./assets/init-Doc9VyiP.js">
+  <link rel="modulepreload" crossorigin href="./assets/AdvancedBloomFilter-D1WKCWPO.js">
+  <link rel="modulepreload" crossorigin href="./assets/palette-auto-aJm5Nwal.js">
+  <link rel="modulepreload" crossorigin href="./assets/getTextureBatchBindGroup-ClOAysis.js">
+  <link rel="modulepreload" crossorigin href="./assets/Graphics-B6Inwgth.js">
+  <link rel="modulepreload" crossorigin href="./assets/fonts-D1xcxwRR.js">
+  <link rel="modulepreload" crossorigin href="./assets/defaultFilter.vert-Dw338EcB.js">
+  <link rel="modulepreload" crossorigin href="./assets/transitions-CY3d_sbH.js">
+  <link rel="modulepreload" crossorigin href="./assets/CanvasPool-CU4fb_IJ.js">
+  <link rel="modulepreload" crossorigin href="./assets/canvasUtils-CDWE0HKH.js">
+  <link rel="modulepreload" crossorigin href="./assets/ViewSystem-CVQTu3aD.js">
+  <link rel="modulepreload" crossorigin href="./assets/getPo2TextureFromSource-Bf0glWk5.js">
+  <link rel="modulepreload" crossorigin href="./assets/RenderTexture-DXmuoxpf.js">
+  <link rel="modulepreload" crossorigin href="./assets/export-DEzfe6V4.js">
+  <link rel="stylesheet" crossorigin href="./assets/fonts-DWH9s3Nq.css">
+  <link rel="stylesheet" crossorigin href="./assets/400-BFPABru5.css">
+</head><body class="editor">
+<header class="bar">
+ <a class="brand" href="./index.html" title="VORTEX STUDIO 홈 (모든 편집기)">‹ VORTEX <i>//</i> STUDIO</a><button id="toHome" class="tool ghost" title="LYRIC STUDIO 프로젝트 목록">LYRIC STUDIO</button>
+ <input id="projTitle" class="title-input" placeholder="프로젝트 이름" hidden>
+ <span class="grow"></span>
+ <span id="saveState" class="save-state"></span>
+ <button id="undoBtn" title="실행 취소 (Ctrl+Z)" disabled>↶</button><button id="redoBtn" title="다시 실행 (Ctrl+Shift+Z)" disabled>↷</button>
+ <div id="ratioChips" class="chips ratio-chips" hidden></div>
+ <button id="stillBtn" hidden title="현재 프레임을 PNG로 저장 (썸네일용)">프레임 PNG</button>
+ <button id="exportBtn" class="primary" hidden>내보내기</button>
+</header>
+
+<!-- project list -->
+<main id="home" class="home">
+ <section class="home-new">
+  <h2>새 가사 영상</h2>
+  <form id="newForm" class="new-form">
+   <label class="drop">음원 <small>(필수 · mp3/wav/flac/m4a)</small><input id="newAudio" type="file" accept="audio/*"><span id="newAudioName" class="pick">클릭하거나 파일을 끌어 놓으세요</span></label>
+   <label class="drop">앨범 커버 <small>(정사각 권장)</small><input id="newCover" type="file" accept="image/*"><span id="newCoverName" class="pick">없으면 기본 배경 · 클릭하거나 끌어 놓기</span></label>
+   <div class="row2"><label>아티스트<input id="newArtist"></label><label>곡 제목<input id="newTitleIn"></label></div>
+   <label>템플릿</label><div id="newTemplates" class="tpl-grid"></div>
+   <label>화면 비율</label><div id="newRatios" class="chips"></div>
+   <label>가사 <small class="note">LRC · 단어 LRC · SRT · 텍스트 (텍스트는 보컬에 맞춰 초안 배치)</small></label>
+   <textarea id="newLyrics" rows="5" placeholder="[00:12.30] 첫 줄&#10;또는 한 줄에 하나씩 붙여넣기"></textarea>
+   <div class="row-btns"><button class="primary" type="submit">만들기</button><button type="button" id="sampleBtn">샘플곡으로 시작</button><label class="file">프로젝트 JSON 열기<input id="openJson" type="file" accept=".json,application/json"></label></div>
+  </form>
+ </section>
+ <section class="home-list">
+  <h2>프로젝트 <small id="projCount" class="note"></small></h2>
+  <div id="projList" class="proj-list"></div>
+ </section>
+</main>
+
+<!-- editor -->
+<main id="edit" class="edit" hidden>
+ <aside class="lib">
+  <nav class="tabs" id="libTabs"><button data-tab="look" class="on">템플릿</button><button data-tab="lyrics">가사</button><button data-tab="fx">효과</button><button data-tab="proj">프로젝트</button></nav>
+  <div class="lib-body" id="libBody"></div>
+ </aside>
+ <section class="mon">
+  <div class="mon-stage" id="monStage"><canvas id="monCanvas"></canvas><div id="tapHud" class="tap-hud" hidden></div></div>
+  <div class="transport">
+   <button id="playBtn" class="primary" title="재생/정지 (Space)">▶</button>
+   <output id="timeOut">0:00.00</output><span class="note" id="durOut"></span>
+   <span id="secOut" class="sec-chip"></span>
+   <span class="grow"></span>
+   <label class="mini">속도<select id="rateSel"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option></select></label>
+   <button id="latBtn" class="chip" title="블루투스·헤드폰 지연 보정 (미리보기 전용, 내보내기에 영향 없음)">지연 0ms</button>
+  </div>
+ </section>
+ <aside class="insp"><div id="inspBody" class="insp-body"></div></aside>
+ <section class="tl">
+  <div class="tl-tools">
+   <button id="zoomFit" title="전체 보기">전체</button><button id="zoomIn" title="확대 (Ctrl+휠)">＋</button><button id="zoomOut">－</button>
+   <label class="check"><input id="snapChk" type="checkbox" checked> 스냅</label>
+   <span class="note">휠: 트랙 스크롤 · Ctrl+휠: 확대 · 우클릭 드래그: 이동 · 우클릭: 메뉴 · 더블클릭: 분할/추가</span>
+  </div>
+  <canvas id="tlCanvas"></canvas>
+ </section>
+</main>
+
+<div id="menu" class="ctx" hidden></div>
+<dialog id="exportDlg" class="dlg">
+ <form method="dialog" id="exportForm">
+  <h2>내보내기</h2>
+  <div class="grid2">
+   <label>비율<select id="exRatio"></select></label>
+   <label>해상도<select id="exSize"></select></label>
+   <label>프레임<select id="exFps"><option value="60">60 fps</option><option value="30">30 fps</option></select></label>
+   <label>형식<select id="exFormat"></select></label>
+   <label>화질<select id="exQuality"></select></label>
+   <label>오디오<select id="exAudio"><option value="aac">AAC</option><option value="opus">Opus</option><option value="pcm">무손실 PCM (MOV)</option></select></label>
+   <label>범위<select id="exRange"><option value="all">전체</option><option value="short">쇼츠 (재생 위치부터)</option><option value="custom">직접 지정</option></select></label>
+   <div class="row2"><label>시작 (초)<input id="exStart" type="number" step=".01" min="0"></label><label>끝 (초)<input id="exEnd" type="number" step=".01" min="0"></label></div>
+  </div>
+  <p class="note" id="exInfo"></p>
+  <progress id="exProg" max="1" value="0" hidden></progress>
+  <p id="exMsg" class="note"></p>
+  <div class="row-btns"><button id="exGo" class="primary" type="button">내보내기 시작</button><button id="exCancel" type="button">닫기</button><a id="exLink" class="btnlink" hidden>파일 저장</a></div>
+ </form>
+</dialog>
+<div id="loading" class="loading" hidden>불러오는 중…</div>
+<div id="toast" class="toast" hidden></div>
+</body></html>
