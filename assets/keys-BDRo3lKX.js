@@ -1,0 +1,1 @@
+function o(r){const e=r.key??"";if(/^[a-z0-9]$/i.test(e))return e.toLowerCase();const t=r.code??"";return/^Key[A-Z]$/.test(t)?t.slice(3).toLowerCase():/^Digit[0-9]$/.test(t)?t.slice(5):e.length===1?e.toLowerCase():e}export{o as k};
