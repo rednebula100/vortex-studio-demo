@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114"><link rel="icon" href="data:,"><title>LYRIC STUDIO · VORTEX STUDIO</title>  <script type="module" crossorigin src="./assets/lyric-Bcu5hE7g.js"></script>
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114"><link rel="icon" href="data:,"><title>LYRIC STUDIO · VORTEX STUDIO</title>  <script type="module" crossorigin src="./assets/lyric-Dvdok65u.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="./assets/_commonjsHelpers-CqkleIqs.js">
   <link rel="modulepreload" crossorigin href="./assets/Geometry-DyReUrkQ.js">
@@ -9,16 +9,16 @@
   <link rel="modulepreload" crossorigin href="./assets/getTextureBatchBindGroup-XF8uQ--u.js">
   <link rel="modulepreload" crossorigin href="./assets/Graphics-Cwhtv7di.js">
   <link rel="modulepreload" crossorigin href="./assets/lyric-align-XgdZcV_5.js">
-  <link rel="modulepreload" crossorigin href="./assets/fonts-C5jUDfqO.js">
+  <link rel="modulepreload" crossorigin href="./assets/fonts-DFkLGCkZ.js">
   <link rel="modulepreload" crossorigin href="./assets/defaultFilter.vert-Dw338EcB.js">
-  <link rel="modulepreload" crossorigin href="./assets/transitions-BqNHNBPf.js">
+  <link rel="modulepreload" crossorigin href="./assets/transitions-DM6BQsE9.js">
   <link rel="modulepreload" crossorigin href="./assets/CanvasPool-iVr5FBCX.js">
   <link rel="modulepreload" crossorigin href="./assets/canvasUtils-DXBAx7P0.js">
   <link rel="modulepreload" crossorigin href="./assets/ViewSystem-B8Q6uTcP.js">
   <link rel="modulepreload" crossorigin href="./assets/getPo2TextureFromSource-CmdIEBE7.js">
   <link rel="modulepreload" crossorigin href="./assets/RenderTexture-D76e5f2U.js">
-  <link rel="modulepreload" crossorigin href="./assets/export-BRo0zOUi.js">
-  <link rel="stylesheet" crossorigin href="./assets/fonts-BtazMFMn.css">
+  <link rel="modulepreload" crossorigin href="./assets/export-DAnbucwQ.js">
+  <link rel="stylesheet" crossorigin href="./assets/fonts-v2Pz41xF.css">
   <link rel="stylesheet" crossorigin href="./assets/400-BFPABru5.css">
 </head><body class="editor">
 <header class="bar">
@@ -59,19 +59,34 @@
   <nav class="tabs" id="libTabs"><button data-tab="look" class="on">템플릿</button><button data-tab="lyrics">가사</button><button data-tab="fx">효과</button><button data-tab="proj">프로젝트</button></nav>
   <div class="lib-body" id="libBody"></div>
  </aside>
+ <div id="divLeft" class="divider v" role="separator" aria-label="라이브러리 폭" title="끌어서 폭 조절 · 더블클릭: 기본값" tabindex="0"></div>
  <section class="mon">
-  <div class="mon-stage" id="monStage"><canvas id="monCanvas"></canvas><div id="tapHud" class="tap-hud" hidden></div></div>
+  <div class="mon-stage" id="monStage"><canvas id="monCanvas"></canvas>
+   <div id="safeArea" class="safe-area" hidden></div>
+   <svg id="handles" class="handles"></svg>
+   <div id="monBadge" class="mon-badge" hidden></div>
+   <div id="pvLabel" class="pv-label" hidden></div>
+   <div id="tapHud" class="tap-hud" hidden></div>
+   <div class="cinema" id="cinema"><button type="button" id="cinPlay" title="재생/정지 (Space)">▶</button><output id="cinTime">0:00 / 0:00</output><input type="range" id="cinSeek" min="0" max="1000" value="0" aria-label="재생 위치"><button type="button" id="cinExit" title="전체화면 끝내기 (Esc · F)">✕</button></div>
+  </div>
   <div class="transport">
    <button id="playBtn" class="primary" title="재생/정지 (Space)">▶</button>
-   <output id="timeOut">0:00.00</output><span class="note" id="durOut"></span>
+   <output id="timeOut">0:00.00</output><span class="note" id="durOut"></span><span id="barOut" class="bar-chip" title="마디 · 박 (프로젝트 템포 기준)"></span>
    <span id="secOut" class="sec-chip"></span>
    <span class="grow"></span>
    <button id="loopBtn" class="chip" title="반복 재생 (Ctrl+L)">⟲ 반복</button>
    <label class="mini">속도<select id="rateSel"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option></select></label>
    <button id="latBtn" class="chip" title="블루투스·헤드폰 지연 보정 (미리보기 전용, 내보내기에 영향 없음)">지연 0ms</button>
+   <span class="tsep"></span>
+   <button id="safeBtn" class="chip" title="안전 영역 (미리보기 전용) — 흰 점선: 화면 안전 90% · 노란 점선: 글자 안전 80% · 9:16에선 붉은 띠: 쇼츠·릴스 UI가 가리는 곳">▭ 안전</button>
+   <button id="abBtn" class="chip" title="A/B 비교: 효과 클립을 잠시 끄고 원본과 비교 (선택한 클립이 있으면 그 클립만) · 단축키 A">A/B</button>
+   <button id="layoutBtn" class="chip" title="레이아웃: 프리셋 · 저장 · 초기화">⊞</button>
+   <button id="fullBtn" class="chip" title="영상만 전체화면 (F · 모니터 더블클릭)">⛶</button>
   </div>
  </section>
+ <div id="divRight" class="divider v" role="separator" aria-label="인스펙터 폭" title="끌어서 폭 조절 · 더블클릭: 기본값" tabindex="0"></div>
  <aside class="insp"><div id="inspBody" class="insp-body"></div></aside>
+ <div id="divBottom" class="divider h" role="separator" aria-label="타임라인 높이" title="끌어서 높이 조절 · 더블클릭: 기본값" tabindex="0"></div>
  <section class="tl">
   <div class="tl-tools">
    <button id="zoomFit" title="전체 보기">전체</button><button id="zoomIn" title="확대 (Ctrl+휠)">＋</button><button id="zoomOut">－</button>
@@ -92,12 +107,14 @@
    <dt>← →</dt><dd>1프레임</dd><dt>Shift+← →</dt><dd>1박 (박자 격자)</dd><dt>Ctrl+← →</dt><dd>이전 / 다음 편집점</dd>
    <dt>↑ ↓</dt><dd>이전 / 다음 가사 줄 (선택 + 이동)</dd><dt>Home · End</dt><dd>처음 · 끝</dd>
    <dt>I · O</dt><dd>반복 시작 · 끝</dd><dt>Ctrl+L</dt><dd>반복 재생 (선택한 줄/클립 또는 I–O)</dd><dt>Alt+X</dt><dd>반복 구간 지우기</dd>
-   <dt>= · - · \</dt><dd>타임라인 확대 · 축소 · 전체</dd></dl></section>
+   <dt>= · - · \</dt><dd>타임라인 확대 · 축소 · 전체</dd><dt>Shift+룰러 드래그</dt><dd>반복 구간 지정</dd>
+   <dt>F · 모니터 더블클릭</dt><dd>영상만 전체화면 (Esc로 닫기)</dd><dt>A</dt><dd>A/B 비교 (선택한 효과 · 없으면 모든 효과 끔)</dd></dl></section>
   <section><h3>편집</h3><dl>
    <dt>클릭 · Ctrl/Shift+클릭</dt><dd>선택 · 추가 선택 (빈 곳 드래그 = 영역 선택)</dd><dt>Ctrl+A</dt><dd>같은 종류 모두 선택</dd>
    <dt>Ctrl+C · X · V</dt><dd>복사 · 잘라내기 · 재생 위치에 붙여넣기</dd><dt>Ctrl+D</dt><dd>복제 (바로 뒤에)</dd>
    <dt>Delete</dt><dd>삭제</dd><dt>Ctrl+K / Ctrl+B</dt><dd>재생 위치에서 분할 (가사 줄은 단어 경계)</dd>
    <dt>Ctrl+J</dt><dd>가사 줄 합치기</dd><dt>N</dt><dd>재생 위치에 가사 줄 추가</dd><dt>Enter / F2</dt><dd>가사 글자 수정</dd>
+   <dt>효과 라이브러리</dt><dd>클릭: 미리보기 · 더블클릭: 추가 · 끌기: 원하는 시간·트랙</dd><dt>FX 트랙 머리</dt><dd>눈: 끄기(내보내기 제외) · 자물쇠: 잠금 · 이름 더블클릭: 이름 바꾸기</dd><dt>모니터 핸들</dt><dd>선택한 효과의 위치 끌기 (키프레임이 있으면 재생 위치에 키)</dd>
    <dt>Ctrl+Z · Ctrl+Shift+Z</dt><dd>실행 취소 · 다시 실행</dd><dt>Ctrl+S · Ctrl+Shift+S</dt><dd>저장 · 프로젝트 JSON 받기</dd><dt>S</dt><dd>스냅 켜기/끄기</dd></dl></section>
   <section><h3>싱크 미세 조정</h3><dl>
    <dt>Alt+← →</dt><dd>선택 ±10 ms (단어 선택 시 그 단어만)</dd><dt>Alt+Shift+← →</dt><dd>선택 ±100 ms</dd><dt>[ · ]</dt><dd>선택 ±50 ms</dd>
@@ -114,7 +131,7 @@
    <label>형식<select id="exFormat"></select></label>
    <label>화질<select id="exQuality"></select></label>
    <label>오디오<select id="exAudio"><option value="aac">AAC</option><option value="opus">Opus</option><option value="pcm">무손실 PCM (MOV)</option></select></label>
-   <label>범위<select id="exRange"><option value="all">전체</option><option value="short">쇼츠 (재생 위치부터)</option><option value="custom">직접 지정</option></select></label>
+   <label>범위<select id="exRange"><option value="all">전체</option><option value="loop">반복 구간 (I–O)</option><option value="sample">샘플 10초 (재생 위치부터)</option><option value="short">쇼츠 (재생 위치부터)</option><option value="custom">직접 지정</option></select></label>
    <div class="row2"><label>시작 (초)<input id="exStart" type="number" step=".01" min="0"></label><label>끝 (초)<input id="exEnd" type="number" step=".01" min="0"></label></div>
   </div>
   <p class="note" id="exInfo"></p>
@@ -124,5 +141,5 @@
  </form>
 </dialog>
 <div id="loading" class="loading" hidden>불러오는 중…</div>
-<div id="toast" class="toast" hidden></div>
+<div id="toast" class="toast" hidden></div>
 </body></html>
