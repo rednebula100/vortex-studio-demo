@@ -1,24 +1,24 @@
-<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114"><link rel="icon" href="data:,"><title>LYRIC STUDIO · VORTEX STUDIO</title>  <script type="module" crossorigin src="./assets/lyric-TG0aZZUa.js"></script>
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114"><link rel="icon" href="data:,"><title>LYRIC STUDIO · VORTEX STUDIO</title>  <script type="module" crossorigin src="./assets/lyric-dhBpjNxP.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="./assets/_commonjsHelpers-CqkleIqs.js">
-  <link rel="modulepreload" crossorigin href="./assets/Geometry-C8QntJRT.js">
-  <link rel="modulepreload" crossorigin href="./assets/colorToUniform-mlrUK0Zm.js">
-  <link rel="modulepreload" crossorigin href="./assets/ImageSource-D5iLUI03.js">
-  <link rel="modulepreload" crossorigin href="./assets/init-Doc9VyiP.js">
-  <link rel="modulepreload" crossorigin href="./assets/AdvancedBloomFilter-D1WKCWPO.js">
-  <link rel="modulepreload" crossorigin href="./assets/palette-auto-aJm5Nwal.js">
-  <link rel="modulepreload" crossorigin href="./assets/getTextureBatchBindGroup-ClOAysis.js">
-  <link rel="modulepreload" crossorigin href="./assets/Graphics-B6Inwgth.js">
-  <link rel="modulepreload" crossorigin href="./assets/fonts-D1xcxwRR.js">
+  <link rel="modulepreload" crossorigin href="./assets/Geometry-DyReUrkQ.js">
+  <link rel="modulepreload" crossorigin href="./assets/colorToUniform-Z7ZaVqXX.js">
+  <link rel="modulepreload" crossorigin href="./assets/ImageSource-DeWe6fDN.js">
+  <link rel="modulepreload" crossorigin href="./assets/init-DN5YM6GC.js">
+  <link rel="modulepreload" crossorigin href="./assets/AdvancedBloomFilter-tIDNQBJc.js">
+  <link rel="modulepreload" crossorigin href="./assets/getTextureBatchBindGroup-XF8uQ--u.js">
+  <link rel="modulepreload" crossorigin href="./assets/Graphics-Cwhtv7di.js">
+  <link rel="modulepreload" crossorigin href="./assets/lyric-align-XgdZcV_5.js">
+  <link rel="modulepreload" crossorigin href="./assets/fonts-Cp8fBEaX.js">
   <link rel="modulepreload" crossorigin href="./assets/defaultFilter.vert-Dw338EcB.js">
-  <link rel="modulepreload" crossorigin href="./assets/transitions-CY3d_sbH.js">
-  <link rel="modulepreload" crossorigin href="./assets/CanvasPool-CU4fb_IJ.js">
-  <link rel="modulepreload" crossorigin href="./assets/canvasUtils-CDWE0HKH.js">
-  <link rel="modulepreload" crossorigin href="./assets/ViewSystem-CVQTu3aD.js">
-  <link rel="modulepreload" crossorigin href="./assets/getPo2TextureFromSource-Bf0glWk5.js">
-  <link rel="modulepreload" crossorigin href="./assets/RenderTexture-DXmuoxpf.js">
-  <link rel="modulepreload" crossorigin href="./assets/export-DEzfe6V4.js">
-  <link rel="stylesheet" crossorigin href="./assets/fonts-DWH9s3Nq.css">
+  <link rel="modulepreload" crossorigin href="./assets/transitions-BqNHNBPf.js">
+  <link rel="modulepreload" crossorigin href="./assets/CanvasPool-iVr5FBCX.js">
+  <link rel="modulepreload" crossorigin href="./assets/canvasUtils-DXBAx7P0.js">
+  <link rel="modulepreload" crossorigin href="./assets/ViewSystem-B8Q6uTcP.js">
+  <link rel="modulepreload" crossorigin href="./assets/getPo2TextureFromSource-CmdIEBE7.js">
+  <link rel="modulepreload" crossorigin href="./assets/RenderTexture-D76e5f2U.js">
+  <link rel="modulepreload" crossorigin href="./assets/export-BRo0zOUi.js">
+  <link rel="stylesheet" crossorigin href="./assets/fonts-BtazMFMn.css">
   <link rel="stylesheet" crossorigin href="./assets/400-BFPABru5.css">
 </head><body class="editor">
 <header class="bar">
@@ -66,7 +66,8 @@
    <output id="timeOut">0:00.00</output><span class="note" id="durOut"></span>
    <span id="secOut" class="sec-chip"></span>
    <span class="grow"></span>
-   <label class="mini">속도<select id="rateSel"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option></select></label>
+   <button id="loopBtn" class="chip" title="반복 재생 (Ctrl+L)">⟲ 반복</button>
+   <label class="mini">속도<select id="rateSel"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option></select></label>
    <button id="latBtn" class="chip" title="블루투스·헤드폰 지연 보정 (미리보기 전용, 내보내기에 영향 없음)">지연 0ms</button>
   </div>
  </section>
@@ -75,13 +76,34 @@
   <div class="tl-tools">
    <button id="zoomFit" title="전체 보기">전체</button><button id="zoomIn" title="확대 (Ctrl+휠)">＋</button><button id="zoomOut">－</button>
    <label class="check"><input id="snapChk" type="checkbox" checked> 스냅</label>
-   <span class="note">휠: 트랙 스크롤 · Ctrl+휠: 확대 · 우클릭 드래그: 이동 · 우클릭: 메뉴 · 더블클릭: 분할/추가</span>
+   <span class="note">휠: 트랙 스크롤 · Ctrl+휠: 확대 · 빈 곳 드래그: 영역 선택 · Ctrl/Shift+클릭: 여러 개 · 우클릭 드래그: 이동 · 우클릭: 메뉴</span>
+   <span class="grow"></span><button id="helpBtn" title="단축키 (?)">단축키 ?</button>
   </div>
   <canvas id="tlCanvas"></canvas>
  </section>
 </main>
 
 <div id="menu" class="ctx" hidden></div>
+<div id="keyHelp" class="keyhelp" hidden><div class="kh">
+ <button class="x tiny" type="button">닫기</button><h2>단축키</h2>
+ <div class="kh-cols">
+  <section><h3>재생 · 탐색</h3><dl>
+   <dt>Space</dt><dd>재생 / 정지</dd><dt>K · J · L</dt><dd>정지 · 5초 뒤로 · 5초 앞으로</dd>
+   <dt>← →</dt><dd>1프레임</dd><dt>Shift+← →</dt><dd>1박 (박자 격자)</dd><dt>Ctrl+← →</dt><dd>이전 / 다음 편집점</dd>
+   <dt>↑ ↓</dt><dd>이전 / 다음 가사 줄 (선택 + 이동)</dd><dt>Home · End</dt><dd>처음 · 끝</dd>
+   <dt>I · O</dt><dd>반복 시작 · 끝</dd><dt>Ctrl+L</dt><dd>반복 재생 (선택한 줄/클립 또는 I–O)</dd><dt>Alt+X</dt><dd>반복 구간 지우기</dd>
+   <dt>= · - · \</dt><dd>타임라인 확대 · 축소 · 전체</dd></dl></section>
+  <section><h3>편집</h3><dl>
+   <dt>클릭 · Ctrl/Shift+클릭</dt><dd>선택 · 추가 선택 (빈 곳 드래그 = 영역 선택)</dd><dt>Ctrl+A</dt><dd>같은 종류 모두 선택</dd>
+   <dt>Ctrl+C · X · V</dt><dd>복사 · 잘라내기 · 재생 위치에 붙여넣기</dd><dt>Ctrl+D</dt><dd>복제 (바로 뒤에)</dd>
+   <dt>Delete</dt><dd>삭제</dd><dt>Ctrl+K / Ctrl+B</dt><dd>재생 위치에서 분할 (가사 줄은 단어 경계)</dd>
+   <dt>Ctrl+J</dt><dd>가사 줄 합치기</dd><dt>N</dt><dd>재생 위치에 가사 줄 추가</dd><dt>Enter / F2</dt><dd>가사 글자 수정</dd>
+   <dt>Ctrl+Z · Ctrl+Shift+Z</dt><dd>실행 취소 · 다시 실행</dd><dt>Ctrl+S · Ctrl+Shift+S</dt><dd>저장 · 프로젝트 JSON 받기</dd><dt>S</dt><dd>스냅 켜기/끄기</dd></dl></section>
+  <section><h3>싱크 미세 조정</h3><dl>
+   <dt>Alt+← →</dt><dd>선택 ±10 ms (단어 선택 시 그 단어만)</dd><dt>Alt+Shift+← →</dt><dd>선택 ±100 ms</dd><dt>[ · ]</dt><dd>선택 ±50 ms</dd>
+   <dt>Q · W</dt><dd>선택의 시작 · 끝을 재생 위치로</dd><dt>T</dt><dd>줄 탭 모드: 줄 시작 찍기</dd><dt>J (누르고 있기)</dt><dd>단어 탭 모드: 한 단어</dd>
+   <dt>속도 0.25× – 0.5×</dt><dd>느리게 들으며 맞추기 (피치 유지)</dd><dt>B</dt><dd>탭 템포 (박에 맞춰 4번 이상)</dd><dt>M</dt><dd>메트로놈 (미리보기 전용)</dd></dl></section>
+ </div></div></div>
 <dialog id="exportDlg" class="dlg">
  <form method="dialog" id="exportForm">
   <h2>내보내기</h2>
@@ -102,5 +124,5 @@
  </form>
 </dialog>
 <div id="loading" class="loading" hidden>불러오는 중…</div>
-<div id="toast" class="toast" hidden></div>
+<div id="toast" class="toast" hidden></div>
 </body></html>
